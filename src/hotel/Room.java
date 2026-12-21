@@ -1,77 +1,56 @@
 package hotel;
 
 public class Room {
+    private static int count = 0;
 
-    // static field - one for the whole class, counts all created rooms
-    private static int roomCount = 0;
-
-    private int roomNumber;
+    private int number;
     private String type;
-    private double pricePerNight;
-    private boolean available;
+    private double price;
+    private boolean free;
 
-    // no-argument constructor
     public Room() {
-        this.roomNumber = 0;
+        this.number = 0;
         this.type = "Standard";
-        this.pricePerNight = 0;
-        this.available = true;
-        roomCount++;
+        this.price = 0;
+        this.free = true;
+        count++;
     }
 
-    // parameterized constructor
-    public Room(int roomNumber, String type, double pricePerNight, boolean available) {
-        this.roomNumber = roomNumber;
+    public Room(int number, String type, double price, boolean free) {
+        this.number = number;
         this.type = type;
-        setPricePerNight(pricePerNight);
-        this.available = available;
-        roomCount++;
+        setPrice(price);
+        this.free = free;
+        count++;
     }
 
-    // returns a value: price for several nights
     public double calculateCost(int nights) {
-        return pricePerNight * nights;
+        return price * nights;
     }
 
-    // changes the state: room becomes occupied
-    public void bookRoom() {
-        if (available) {
-            available = false;
-            System.out.println("Room " + roomNumber + " is booked.");
+    public void book() {
+        if (free) {
+            free = false;
+            System.out.println("Room " + number + " is booked");
         } else {
-            System.out.println("Room " + roomNumber + " is already occupied!");
+            System.out.println("Room " + number + " is already booked");
         }
-    }
-
-    // changes the state: room becomes free again
-    public void freeRoom() {
-        available = true;
-        System.out.println("Room " + roomNumber + " is free now.");
     }
 
     public void printInfo() {
-        String status;
-        if (available) {
-            status = "free";
-        } else {
-            status = "occupied";
-        }
-        System.out.println("Room " + roomNumber + " | " + type + " | "
-                + pricePerNight + " tg per night | " + status);
+        System.out.println("Room " + number + ", " + type + ", " + price + " tg, free: " + free);
     }
 
-    // static method
-    public static int getRoomCount() {
-        return roomCount;
+    public static int getCount() {
+        return count;
     }
 
-    // getters and setters
-    public int getRoomNumber() {
-        return roomNumber;
+    public int getNumber() {
+        return number;
     }
 
-    public void setRoomNumber(int roomNumber) {
-        this.roomNumber = roomNumber;
+    public void setNumber(int number) {
+        this.number = number;
     }
 
     public String getType() {
@@ -82,24 +61,23 @@ public class Room {
         this.type = type;
     }
 
-    public double getPricePerNight() {
-        return pricePerNight;
+    public double getPrice() {
+        return price;
     }
 
-    // setter with validation
-    public void setPricePerNight(double pricePerNight) {
-        if (pricePerNight >= 0) {
-            this.pricePerNight = pricePerNight;
+    public void setPrice(double price) {
+        if (price >= 0) {
+            this.price = price;
         } else {
-            System.out.println("Error: price cannot be negative!");
+            System.out.println("Price cannot be negative");
         }
     }
 
-    public boolean isAvailable() {
-        return available;
+    public boolean isFree() {
+        return free;
     }
 
-    public void setAvailable(boolean available) {
-        this.available = available;
+    public void setFree(boolean free) {
+        this.free = free;
     }
 }

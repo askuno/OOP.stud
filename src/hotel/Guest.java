@@ -1,49 +1,38 @@
 package hotel;
 
 public class Guest {
-
     private String name;
     private int age;
-    private int bonusPoints;
+    private int bonus;
 
-    // no-argument constructor
     public Guest() {
         this.name = "Unknown";
         this.age = 18;
-        this.bonusPoints = 0;
+        this.bonus = 0;
     }
 
-    // parameterized constructor
-    public Guest(String name, int age, int bonusPoints) {
+    public Guest(String name, int age, int bonus) {
         this.name = name;
         setAge(age);
-        this.bonusPoints = bonusPoints;
+        this.bonus = bonus;
     }
 
-    // returns a value: discount in percent
     public int getDiscount() {
-        if (bonusPoints >= 1000) {
+        if (bonus >= 500) {
             return 10;
-        } else if (bonusPoints >= 500) {
-            return 5;
         } else {
             return 0;
         }
     }
 
-    // changes the state: adds bonus points
-    public void addBonusPoints(int points) {
-        if (points > 0) {
-            bonusPoints = bonusPoints + points;
-        }
+    public void addBonus(int points) {
+        bonus = bonus + points;
     }
 
     public void printInfo() {
-        System.out.println("Guest: " + name + " | age: " + age
-                + " | bonus points: " + bonusPoints + " | discount: " + getDiscount() + "%");
+        System.out.println("Guest " + name + ", age " + age + ", bonus " + bonus);
     }
 
-    // getters and setters
     public String getName() {
         return name;
     }
@@ -56,21 +45,20 @@ public class Guest {
         return age;
     }
 
-    // setter with validation: only adults can book a room
     public void setAge(int age) {
-        if (age >= 18 && age <= 120) {
+        if (age >= 18) {
             this.age = age;
         } else {
-            System.out.println("Error: guest must be 18 or older!");
+            System.out.println("Guest must be 18 or older");
             this.age = 18;
         }
     }
 
-    public int getBonusPoints() {
-        return bonusPoints;
+    public int getBonus() {
+        return bonus;
     }
 
-    public void setBonusPoints(int bonusPoints) {
-        this.bonusPoints = bonusPoints;
+    public void setBonus(int bonus) {
+        this.bonus = bonus;
     }
 }

@@ -1,91 +1,64 @@
 package hotel;
 
 public class Booking {
-
-    private int bookingId;
+    private int id;
     private int nights;
-    private double totalPrice;
+    private double total;
     private boolean paid;
 
-    // no-argument constructor
     public Booking() {
-        this.bookingId = 0;
+        this.id = 0;
         this.nights = 1;
-        this.totalPrice = 0;
+        this.total = 0;
         this.paid = false;
     }
 
-    // parameterized constructor
-    public Booking(int bookingId, int nights, double totalPrice, boolean paid) {
-        this.bookingId = bookingId;
-        setNights(nights);
-        this.totalPrice = totalPrice;
+    public Booking(int id, int nights, double total, boolean paid) {
+        this.id = id;
+        this.nights = nights;
+        this.total = total;
         this.paid = paid;
     }
 
-    // returns a value: price with 3% city tax
-    public double getPriceWithTax() {
-        return totalPrice + totalPrice * 0.03;
+    public double getTotalWithTax() {
+        return total + total * 0.03;
     }
 
-    // changes the state: booking becomes paid
     public void pay() {
         if (paid) {
-            System.out.println("Booking #" + bookingId + " is already paid.");
+            System.out.println("Booking " + id + " is already paid");
         } else {
             paid = true;
-            System.out.println("Booking #" + bookingId + " is paid. Thank you!");
-        }
-    }
-
-    // changes the state: guest stays longer
-    public void extendStay(int extraNights, double pricePerNight) {
-        if (extraNights > 0) {
-            nights = nights + extraNights;
-            totalPrice = totalPrice + extraNights * pricePerNight;
+            System.out.println("Booking " + id + " is paid");
         }
     }
 
     public void printInfo() {
-        String status;
-        if (paid) {
-            status = "paid";
-        } else {
-            status = "not paid";
-        }
-        System.out.println("Booking #" + bookingId + " | nights: " + nights
-                + " | price: " + totalPrice + " tg | " + status);
+        System.out.println("Booking " + id + ", nights " + nights + ", total " + total + " tg, paid: " + paid);
     }
 
-    // getters and setters
-    public int getBookingId() {
-        return bookingId;
+    public int getId() {
+        return id;
     }
 
-    public void setBookingId(int bookingId) {
-        this.bookingId = bookingId;
+    public void setId(int id) {
+        this.id = id;
     }
 
     public int getNights() {
         return nights;
     }
 
-    // setter with validation
     public void setNights(int nights) {
-        if (nights > 0) {
-            this.nights = nights;
-        } else {
-            System.out.println("Error: number of nights must be at least 1!");
-            this.nights = 1;
-        }
+        this.nights = nights;
     }
 
-    public double getTotalPrice() {
-        return totalPrice;
+    public double getTotal() {
+        return total;
     }
 
-    public void setTotalPrice(double totalPrice) {
-        this.totalPrice = totalPrice;
+    public void setTotal(double total) {
+        this.total = total;
     }
 
     public boolean isPaid() {
